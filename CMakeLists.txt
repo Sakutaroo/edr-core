@@ -41,10 +41,11 @@ if(EDR_ENABLE_SANITIZERS)
 endif()
 
 add_library(edr_core STATIC
-    src/placeholder.c
-    include/edr/edr_core.h
+    src/edr_crc.c
+    src/edr_crc.h
     include/edr/edr_types.h
     include/edr/edr_hal.h
+    include/edr/edr_core.h
 )
 add_library(edr::core ALIAS edr_core)
 
@@ -59,6 +60,8 @@ target_compile_features(edr_core PUBLIC c_std_11)
 target_include_directories(edr_core
     PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+    PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 target_link_libraries(edr_core

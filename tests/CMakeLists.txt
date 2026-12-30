@@ -6,22 +6,36 @@ target_include_directories(unity SYSTEM PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/third_party/unity
 )
 
-add_executable(test_placeholder
-    test_placeholder.c
-)
+function(edr_add_test TEST_NAME)
+    cmake_parse_arguments(PARSE_ARGV 1 ARG "INTERNAL" "" "SOURCES")
 
-set_target_properties(test_placeholder PROPERTIES
-    C_STANDARD 11
-    C_STANDARD_REQUIRED ON
-    C_EXTENSIONS OFF
-)
+    add_executable(${TEST_NAME}
+        ${TEST_NAME}.c
+        ${ARG_SOURCES}
+    )
 
-target_link_libraries(test_placeholder
-    PRIVATE
-    edr::core
-    unity
-    edr_warnings
-    edr_sanitizers
-)
+    set_target_properties(${TEST_NAME} PROPERTIES
+        C_STANDARD 11
+        C_STANDARD_REQUIRED ON
+        C_EXTENSIONS OFF
+    )
 
-add_test(NAME placeholder_test COMMAND test_placeholder)
+    if(ARG_INTERNAL)
+        target_include_directories(${TEST_NAME}
+            PRIVATE
+            ${PROJECT_SOURCE_DIR}/src
+        )
+    endif()
+
+    target_link_libraries(${TEST_NAME}
+        PRIVATE
+        edr::core
+        unity
+        edr_warnings
+        edr_sanitizers
+    )
+
+    add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
+endfunction()
+
+edr_add_test(test_crc INTERNAL)
