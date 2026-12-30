@@ -42,7 +42,7 @@ endif()
 
 add_library(edr_core STATIC
     src/edr_crc.c
-    src/edr_crc.h
+    src/edr_codec.c
     include/edr/edr_types.h
     include/edr/edr_hal.h
     include/edr/edr_core.h

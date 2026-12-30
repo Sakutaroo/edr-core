@@ -39,3 +39,4 @@ function(edr_add_test TEST_NAME)
 endfunction()
 
 edr_add_test(test_crc INTERNAL)
+edr_add_test(test_codec INTERNAL)
