@@ -43,6 +43,8 @@ endif()
 add_library(edr_core STATIC
     src/placeholder.c
     include/edr/edr_core.h
+    include/edr/edr_types.h
+    include/edr/edr_hal.h
 )
 add_library(edr::core ALIAS edr_core)
 
