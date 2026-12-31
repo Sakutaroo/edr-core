@@ -40,3 +40,4 @@ endfunction()
 
 edr_add_test(test_crc INTERNAL)
 edr_add_test(test_codec INTERNAL)
+edr_add_test(test_core SOURCES fake_hal.c)

@@ -32,8 +32,6 @@ edr_status_t edr_get_stats(const edr_ctx_t *ctx, edr_stats_t *out_stats);
 
 edr_status_t edr_clear(edr_ctx_t *ctx);
 
-int edr_placeholder(uint32_t value);
-
 #ifdef __cplusplus
 }
 #endif
